@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ModulAcaraController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\DashboardAdminController;
+use App\Http\Controllers\PendaftaranAcaraController;
 
 // Public routes - Landing Page Events
 Route::get('/events', [EventController::class, 'index']); // Event yang SEDANG AKTIF
@@ -49,4 +50,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Admin routes for managing events
     Route::get('/admin/events', [ModulAcaraController::class, 'index']);
+
+    // Event Registration routes (Protected - User must be logged in)
+    Route::post('/events/{slug}/register', [PendaftaranAcaraController::class, 'daftar']);
+    Route::get('/my-registrations', [PendaftaranAcaraController::class, 'myRegistrations']);
+    Route::get('/registrations/{id}', [PendaftaranAcaraController::class, 'show']);
+    Route::delete('/registrations/{id}', [PendaftaranAcaraController::class, 'cancelRegistration']);
 });

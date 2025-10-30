@@ -400,6 +400,248 @@ MAIL_FROM_NAME="${APP_NAME}"
 
 ---
 
+## Event Registration API (Protected)
+
+Endpoints untuk user yang sudah login mendaftar ke event.
+
+### 1. Daftar ke Event
+**POST** `/events/{slug}/register`
+
+User mendaftar ke event tertentu menggunakan slug event.
+
+**Headers:**
+```
+Authorization: Bearer {access_token}
+```
+
+**Path Parameters:**
+- `slug`: Slug event yang ingin didaftarkan
+
+**Response Success (201):**
+```json
+{
+    "success": true,
+    "message": "Successfully registered for the event",
+    "data": {
+        "pendaftaran": {
+            "id": 1,
+            "waktu_daftar": "2025-10-30T10:00:00.000000Z",
+            "event": {
+                "id": 5,
+                "slug": "smart-precision-event-management",
+                "nama": "Smart & Precision Event Management System",
+                "lokasi": "Airnav, Tanggerang",
+                "acara_mulai": "2026-10-25T09:00:00.000000Z",
+                "acara_selesai": "2026-10-25T12:00:00.000000Z"
+            }
+        }
+    }
+}
+```
+
+**Response Error - Already Registered (400):**
+```json
+{
+    "success": false,
+    "message": "You are already registered for this event"
+}
+```
+
+**Response Error - Registration Closed (400):**
+```json
+{
+    "success": false,
+    "message": "Registration is closed",
+    "data": {
+        "pendaftaran_mulai": "2026-10-11T00:00:00.000000Z",
+        "pendaftaran_selesai": "2026-10-20T23:59:59.000000Z"
+    }
+}
+```
+
+**Response Error - Event Full (400):**
+```json
+{
+    "success": false,
+    "message": "Event is full",
+    "data": {
+        "max_peserta": 100,
+        "jumlah_peserta": 100
+    }
+}
+```
+
+**Response Error - Event Not Found (404):**
+```json
+{
+    "success": false,
+    "message": "Event not found"
+}
+```
+
+---
+
+### 2. Daftar Event Saya
+**GET** `/my-registrations`
+
+Mendapatkan daftar semua event yang sudah didaftarkan oleh user.
+
+**Headers:**
+```
+Authorization: Bearer {access_token}
+```
+
+**Response Success (200):**
+```json
+{
+    "success": true,
+    "message": "Successfully retrieved registrations",
+    "data": {
+        "registrations": [
+            {
+                "id": 1,
+                "waktu_daftar": "2025-10-30T10:00:00.000000Z",
+                "metode_daftar": "self",
+                "has_doorprize": false,
+                "no_sertifikat": null,
+                "event": {
+                    "id": 5,
+                    "kode": "EVT-001",
+                    "slug": "smart-precision-event-management",
+                    "nama": "Smart & Precision Event Management System",
+                    "deskripsi": "AirNav Event Management is a smart...",
+                    "kategori": "public",
+                    "tipe": "offline",
+                    "lokasi": "Airnav, Tanggerang",
+                    "acara_mulai": "2026-10-25T09:00:00.000000Z",
+                    "acara_selesai": "2026-10-25T12:00:00.000000Z",
+                    "banner": "http://example.com/banner.jpg",
+                    "status": "active"
+                }
+            }
+        ],
+        "total": 1
+    }
+}
+```
+
+---
+
+### 3. Detail Pendaftaran
+**GET** `/registrations/{id}`
+
+Mendapatkan detail pendaftaran event tertentu.
+
+**Headers:**
+```
+Authorization: Bearer {access_token}
+```
+
+**Path Parameters:**
+- `id`: ID pendaftaran
+
+**Response Success (200):**
+```json
+{
+    "success": true,
+    "message": "Successfully retrieved registration",
+    "data": {
+        "pendaftaran": {
+            "id": 1,
+            "waktu_daftar": "2025-10-30T10:00:00.000000Z",
+            "metode_daftar": "self",
+            "has_doorprize": false,
+            "no_sertifikat": null,
+            "event": {
+                "id": 5,
+                "kode": "EVT-001",
+                "slug": "smart-precision-event-management",
+                "nama": "Smart & Precision Event Management System",
+                "deskripsi": "AirNav Event Management...",
+                "kategori": "public",
+                "tipe": "offline",
+                "lokasi": "Airnav, Tanggerang",
+                "latitude": -6.2088,
+                "longitude": 106.8456,
+                "pendaftaran_mulai": "2026-10-11T00:00:00.000000Z",
+                "pendaftaran_selesai": "2026-10-20T23:59:59.000000Z",
+                "acara_mulai": "2026-10-25T09:00:00.000000Z",
+                "acara_selesai": "2026-10-25T12:00:00.000000Z",
+                "banner": "http://example.com/banner.jpg",
+                "status": "active",
+                "max_peserta": 100,
+                "jumlah_peserta": 45
+            }
+        }
+    }
+}
+```
+
+**Response Error - Not Found (404):**
+```json
+{
+    "success": false,
+    "message": "Registration not found"
+}
+```
+
+**Response Error - Unauthorized (403):**
+```json
+{
+    "success": false,
+    "message": "Unauthorized to view this registration"
+}
+```
+
+---
+
+### 4. Batalkan Pendaftaran
+**DELETE** `/registrations/{id}`
+
+Membatalkan pendaftaran event.
+
+**Headers:**
+```
+Authorization: Bearer {access_token}
+```
+
+**Path Parameters:**
+- `id`: ID pendaftaran
+
+**Response Success (200):**
+```json
+{
+    "success": true,
+    "message": "Successfully cancelled registration"
+}
+```
+
+**Response Error - Event Started (400):**
+```json
+{
+    "success": false,
+    "message": "Cannot cancel registration for event that has already started"
+}
+```
+
+**Response Error - Not Found (404):**
+```json
+{
+    "success": false,
+    "message": "Registration not found"
+}
+```
+
+**Response Error - Unauthorized (403):**
+```json
+{
+    "success": false,
+    "message": "Unauthorized to cancel this registration"
+}
+```
+
+---
+
 ## Error Codes
 
 - `200` - Success

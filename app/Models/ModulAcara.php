@@ -83,4 +83,45 @@ class ModulAcara extends Model
     {
         return $query->where('mdl_kategori', 'public');
     }
+
+    /**
+     * Relasi ke tabel pendaftaran_acara
+     */
+    public function pendaftaranAcara()
+    {
+        return $this->hasMany(PendaftaranAcara::class, 'modul_acara_id');
+    }
+
+    /**
+     * Relasi ke tabel presensi_acara
+     */
+    public function presensiAcara()
+    {
+        return $this->hasMany(PresensiAcara::class, 'modul_acara_id');
+    }
+
+    /**
+     * Get jumlah peserta yang sudah mendaftar
+     */
+    public function getJumlahPesertaAttribute()
+    {
+        return $this->pendaftaranAcara()->count();
+    }
+
+    /**
+     * Check apakah event sudah penuh
+     */
+    public function isPenuh()
+    {
+        return $this->jumlah_peserta >= $this->mdl_maks_peserta_eksternal;
+    }
+
+    /**
+     * Check apakah pendaftaran masih dibuka
+     */
+    public function isPendaftaranTerbuka()
+    {
+        $now = now();
+        return $now->between($this->mdl_pendaftaran_mulai, $this->mdl_pendaftaran_selesai);
+    }
 }

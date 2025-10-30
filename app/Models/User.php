@@ -103,4 +103,20 @@ class User extends Authenticatable
             ]);
         }
     }
+
+    /**
+     * Relasi ke tabel pendaftaran_acara
+     */
+    public function pendaftaranAcara()
+    {
+        return $this->hasMany(PendaftaranAcara::class, 'user_id');
+    }
+
+    /**
+     * Relasi ke tabel presensi_acara
+     */
+    public function presensiAcara()
+    {
+        return $this->hasMany(PresensiAcara::class, 'user_id');
+    }
 }

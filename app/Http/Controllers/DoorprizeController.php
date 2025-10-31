@@ -69,6 +69,7 @@ class DoorprizeController extends Controller
                     'name' => $winner->name,
                     'email' => $winner->email,
                     'username' => $winner->username,
+                    'status_karyawan' => $winner->detailPeserta->status_karyawan == true ? 'Karyawan' : 'Non-Karyawan',
                 ],
                 'event' => [
                     'id' => $event->id,
@@ -107,6 +108,7 @@ class DoorprizeController extends Controller
                 'users.name',
                 'users.username',
                 'users.email',
+                'users.status_karyawan',
                 'pendaftaran_acara.waktu_daftar',
                 'pendaftaran_acara.metode_daftar'
             )

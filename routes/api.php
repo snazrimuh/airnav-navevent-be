@@ -12,6 +12,7 @@ use App\Http\Controllers\EventParticipantController;
 use App\Http\Controllers\EventStatisticController;
 use App\Http\Controllers\SertifikatController;
 use App\Http\Controllers\DoorprizeController;
+use App\Http\Controllers\GetSertifikatcontroller;
 use App\Http\Controllers\PendaftaranAcaraController;
 use App\Http\Controllers\PresensiController;
 use App\Http\Controllers\ToggleQRController;
@@ -113,6 +114,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me/pendaftaran', [PendaftaranAcaraController::class, 'listSaya']);
     Route::get('events/{eventId}/me', [PendaftaranAcaraController::class, 'detailEventSaya']);
     Route::post('/sertifikat/generate', [SertifikatController::class, 'generate']);
+    Route::get('/events/{eventId}/getSertif', [GetSertifikatcontroller::class, 'getSertif']);
 });
 
 // Presensi Acara routes

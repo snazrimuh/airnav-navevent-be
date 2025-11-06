@@ -19,11 +19,11 @@ class ManageUsersController extends Controller
     {
         $search = $request->query('search');
         $role = $request->query('role');
-        $perPage = (int) ($request->query('per_page', 10));
-        $perPage = max(1, min(100, $perPage));
 
         $query = User::query()
             ->whereNotNull('email_verified_at')
+            ->where('role', 'peserta')
+            ->with('detailPeserta')
             ->latest('id');
 
         if ($search) {
@@ -35,11 +35,12 @@ class ManageUsersController extends Controller
             });
         }
 
-        if ($role) {
-            $query->where('role', $role);
+        // Force role peserta; ignore custom role filter to ensure only 'peserta' is managed
+        if ($role && $role !== 'peserta') {
+            // no-op: we intentionally do not allow other roles
         }
 
-        $users = $query->paginate($perPage);
+        $users = $query->get();
 
         return response()->json([
             'success' => true,
